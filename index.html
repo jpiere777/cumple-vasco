@@ -188,7 +188,7 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 
 /* ---------- HERO ---------- */
 /* La portada dura medio pantallazo de scroll: el banco de nubes sube, y la sección
-   del pergamino se monta encima (margen negativo) para que no quede un hueco vacío. */
+   de los papeles se monta encima (margen negativo) para que no quede un hueco vacío. */
 .heroe{height:150vh;height:150svh;background:var(--fondo)}
 .heroe .escena__fija{background:var(--cielo)}
 
@@ -218,7 +218,7 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 .personajes .personaje--bingo{height:23vh;height:23svh}
 .guau{position:absolute;left:50%;bottom:92%;padding:.3em .7em;border-radius:999px;background:#fff;box-shadow:var(--sombra);font:700 1.05rem/1 var(--fuente-titulo);color:var(--azul-fuerte);white-space:nowrap;pointer-events:none}
 .capa--nubes-frente{top:58%;height:112%;pointer-events:auto;filter:drop-shadow(0 -6px 14px rgba(31,90,166,.12))}
-/* el cuerpo del banco pasa de blanco al color puente: así empalma con el pergamino */
+/* el cuerpo del banco pasa de blanco al color puente: así empalma con los papeles */
 .banco__cuerpo{height:100%;margin-top:-2px;background:linear-gradient(#fff 0,#fff 30%,#e9f6fe 55%,var(--fondo) 78%)}
 .heroe__texto{position:absolute;z-index:1;top:calc(var(--w) * .07);left:50%;width:min(100vw - 1.5rem,760px);transform:translateX(-50%);text-align:center}
 .heroe__titulo:focus{outline:none}
@@ -326,34 +326,34 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 
 /* ---------- PERGAMINO ---------- */
 /* Se monta 45svh sobre el final de la portada (arriba es transparente y deja ver el
-   banco de nubes, que ya termina en el color puente). Así el pergamino asoma enseguida. */
+   banco de nubes, que ya termina en el color puente). Así los papeles asoman enseguida. */
 .invitacion{z-index:1;height:215vh;height:215svh;margin-top:-45vh;margin-top:-45svh;
   background:linear-gradient(rgba(205,235,252,0) 0,var(--fondo) 45vh,#a9dcf8 100%);background:linear-gradient(rgba(205,235,252,0) 0,var(--fondo) 45svh,#a9dcf8 100%)}
 .borde{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none;z-index:2;color:var(--nube);--borde-2:var(--nube-sombra)}
 .borde svg{position:relative;left:50%;width:var(--w);height:auto;margin-left:calc(var(--w) / -2)}
 .invitacion .escena__fija{display:grid;place-items:center}
-/* abanico de rayos de sol detrás del pergamino */
+/* abanico de rayos de sol detrás de los papeles */
 .invitacion .escena__fija::before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.26) 0 7deg,rgba(255,255,255,0) 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 8%,rgba(0,0,0,.6) 30%,transparent 62%);mask:radial-gradient(closest-side,#000 8%,rgba(0,0,0,.6) 30%,transparent 62%);animation:girar 140s linear infinite;pointer-events:none}
 .invitacion .nubecita--a{width:min(46vw,280px);left:calc(50% - min(60vw,520px));top:9%}
 .invitacion .nubecita--b{width:min(36vw,220px);right:calc(50% - min(58vw,500px));top:30%}
 .invitacion .nubecita--c{width:min(40vw,250px);left:calc(50% - min(62vw,540px));top:60%}
 .invitacion .nubecita--d{width:min(56vw,340px);right:calc(50% - min(64vw,560px));bottom:5%}
 .invitacion .destello{z-index:3}
-/* envoltorio: lo mueve el parallax de entrada sin pisar las animaciones del pergamino */
-.pergamino-ancla{position:relative;z-index:2}
-.pergamino{position:relative;z-index:2;width:min(74vw,340px,52svh);filter:drop-shadow(0 16px 20px rgba(44,53,102,.22))}
-/* rodillos de madera con perillas */
-.rodillo{position:relative;z-index:2;height:28px;margin-inline:-6%;border-radius:14px;background:linear-gradient(#fde7b8 0%,#f2c57c 28%,#dca253 62%,#b47731 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,70,10,.18),0 4px 6px rgba(120,70,10,.22)}
-.rodillo::before,.rodillo::after{content:"";position:absolute;top:-6px;width:28px;height:40px;border-radius:14px;background:radial-gradient(circle at 35% 30%,#ffb3a4,#ec7666 55%,#c24f40);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 3px 5px rgba(120,40,20,.25)}
-.rodillo::before{left:-12px}
-.rodillo::after{right:-12px}
-/* papel con grano, luz central, bordes tostados y un marco punteado */
-.papel{position:relative;margin-block:-6px;padding:1.75rem 1.1rem 1.6rem;text-align:center;background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .16 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-  radial-gradient(120% 70% at 50% 40%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),
-  linear-gradient(90deg,rgba(190,135,60,.28),rgba(190,135,60,0) 13%,rgba(190,135,60,0) 87%,rgba(190,135,60,.28)),
-  #fff1cf}
-.papel::before{content:"";position:absolute;inset:12px 12px;border:2px dashed rgba(201,150,80,.5);border-radius:12px;pointer-events:none}
+/* envoltorio: lo mueve el parallax de entrada sin pisar las animaciones de los papeles */
+.papeles-ancla{position:relative;z-index:2}
+/* Pila de hojas dibujadas a mano: contorno café, relleno crema y dos hojas detrás en abanico */
+.papeles{--trazo:#7a4a22;position:relative;z-index:2;width:min(72vw,330px,50svh);filter:drop-shadow(0 16px 20px rgba(44,53,102,.2))}
+.papeles svg path{vector-effect:non-scaling-stroke;stroke:var(--trazo);stroke-width:3;stroke-linejoin:round}
+.papeles__hoja{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.papeles__hoja--1{transform:translate(-5%,-2.5%) rotate(-6deg)}
+.papeles__hoja--1 path{fill:#f3c98c}
+.papeles__hoja--2{transform:translate(4.5%,2%) rotate(5deg)}
+.papeles__hoja--2 path{fill:#fbe3b8}
+.papel{position:relative;z-index:1;padding:1.9rem 1.15rem 1.7rem;text-align:center}
+.papel__fondo{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.papel__fondo path{fill:#fff6de}
+/* renglones suaves, como hoja de cuaderno */
+.papel::before{content:"";position:absolute;inset:16px 14px;background:repeating-linear-gradient(transparent 0 calc(1.85rem - 1.5px),rgba(122,74,34,.13) calc(1.85rem - 1.5px) 1.85rem);border-radius:6px;pointer-events:none}
 .papel__adorno{position:absolute;width:26px;height:26px;pointer-events:none}
 .papel__adorno--1{left:18px;top:18px;color:var(--rosa)}
 .papel__adorno--2{right:18px;top:18px;color:var(--azul)}
@@ -385,7 +385,8 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 .polaroid--4{right:calc(50% - min(45vw,315px));bottom:12%;rotate:-8deg;z-index:3;--c1:#ffd25a;--c2:#fff0c2}
 
 /* ---------- DETALLES ---------- */
-.detalles{position:relative;padding:4.5rem 0 8rem;background:linear-gradient(#a9dcf8,#cfeefc 55%,#e6f6fe);overflow:hidden}
+/* el borde de nubes de abajo mide --w × 0.142: el relleno inferior lo deja libre en cualquier ancho */
+.detalles{position:relative;padding:4.5rem 0 calc(var(--w) * .142 + 1.25rem);background:linear-gradient(#a9dcf8,#cfeefc 55%,#e6f6fe);overflow:hidden}
 .detalles>.nubecita{opacity:.9}
 .detalles .nubecita--a{width:min(40vw,240px);left:calc(50% - min(64vw,560px));top:2%}
 .detalles .nubecita--b{width:min(34vw,210px);right:calc(50% - min(62vw,540px));top:34%}
@@ -419,11 +420,13 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 .cuenta__eti{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
 .cuenta__titulo{margin-top:1.9rem;text-align:center;font:700 1.1rem/1 var(--fuente-titulo);color:var(--tinta)}
 .detalles__acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:1.7rem}
+/* "Cómo llegar" va pegado a la dirección: es su acción directa */
+.detalles__acciones--mapa{margin-top:.9rem}
 .borde--abajo{bottom:-2px}
 .detalles .borde--abajo{color:var(--crema);--borde-2:#fbe7b8}
 
 /* ---------- REGALOS ---------- */
-.regalos{position:relative;overflow:hidden;padding:5.2rem 0 8rem;background:radial-gradient(circle at 13px 13px,rgba(240,145,78,.1) 2.5px,transparent 3px) 0 0/26px 26px,linear-gradient(var(--crema),#fff0cc)}
+.regalos{position:relative;overflow:hidden;padding:5.2rem 0 calc(var(--w) * .142 + 1.25rem);background:radial-gradient(circle at 13px 13px,rgba(240,145,78,.1) 2.5px,transparent 3px) 0 0/26px 26px,linear-gradient(var(--crema),#fff0cc)}
 .regalos .banderines{position:absolute;left:0;right:0;top:0;height:clamp(60px,9vw,96px)}
 .regalos .titulo::before{content:"";display:block;width:58px;height:58px;margin:0 auto .5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='26' width='48' height='30' rx='5' fill='%238fd3f7'/%3E%3Crect x='5' y='16' width='54' height='13' rx='5' fill='%23bfe2fb'/%3E%3Crect x='27' y='16' width='10' height='40' fill='%23f7a8c4'/%3E%3Cpath d='M32 16c-4-10-16-9-14-2 1 4 8 3 14 2zm0 0c4-10 16-9 14-2-1 4-8 3-14 2z' fill='%23ee8272'/%3E%3C/svg%3E") center/contain no-repeat;animation:flotar 2.8s ease-in-out infinite}
 .regalos__lista{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:2rem}
@@ -442,10 +445,18 @@ a.regalo__marco:active .regalo__foto svg{transform:scale(1.08) rotate(-4deg)}
 .regalo__nombre{margin-top:.6rem;font:600 1.05rem/1.15 var(--fuente-titulo);color:var(--tinta);text-wrap:balance}
 .regalo__nota{margin-top:.15rem;font-size:.85rem;line-height:1.3;color:var(--tinta-suave)}
 .regalo__ver{display:inline-block;margin-top:.35rem;font:600 .85rem/1 var(--fuente-titulo);color:var(--azul-fuerte)}
+.regalo__foto--producto{background:#fff}
+.regalo__foto--producto img{object-fit:contain;padding:8%}
+/* Yape: tarjeta con el QR para los ahorritos (morado de Yape para reconocerlo al vuelo) */
+.yape{position:relative;max-width:300px;margin:2.6rem auto 0;padding:1.9rem 1.2rem 1.3rem;text-align:center;background:#fff;border-radius:22px;border:3px solid #742284;box-shadow:0 6px 0 #5a1a67,0 16px 28px rgba(60,20,80,.2);rotate:-1.2deg}
+.yape__chanchito{position:absolute;left:50%;top:-34px;width:64px;height:64px;margin-left:-32px;filter:drop-shadow(0 4px 4px rgba(60,20,80,.18))}
+.yape__titulo{font:700 1.35rem/1.1 var(--fuente-titulo);color:#742284}
+.yape__texto{margin:.35rem 0 .9rem;font-size:.95rem;line-height:1.35;color:var(--tinta-suave)}
+.yape__qr{display:block;width:100%;max-width:240px;height:auto;margin:0 auto;border-radius:12px}
 .regalos__nota{margin-top:2.2rem;text-align:center;font:600 1.05rem/1.3 var(--fuente-titulo);color:var(--coral);text-wrap:balance}
 .regalos .borde--abajo{color:var(--cielo-dia);--borde-2:#b9e5fa}
 @media (hover:hover) and (pointer:fine){a.regalo__marco:hover{transform:translateY(-4px) rotate(-1deg)}}
-@media (min-width:640px){.regalos__lista{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:640px){.regalos__lista{grid-template-columns:repeat(4,1fr)}}
 
 /* ---------- CONFIRMAR ---------- */
 .confirmar{position:relative;padding:3rem 0 0;background:linear-gradient(var(--cielo-dia),#bfe6fb 45%,#d9f1fd 70%);overflow:hidden}
@@ -465,7 +476,8 @@ a.regalo__marco:active .regalo__foto svg{transform:scale(1.08) rotate(-4deg)}
 .contador__control button{width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;font:700 1.6rem/1 var(--fuente-titulo);color:#fff;background:linear-gradient(var(--azul-boton),var(--azul-fuerte));box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 var(--azul-hondo);cursor:pointer;transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out)}
 .contador__control button:active{transform:translateY(3px);box-shadow:0 0 0 var(--azul-hondo)}
 .contador__control output{min-width:2ch;text-align:center;font:700 1.7rem/1 var(--fuente-titulo);color:var(--tinta);font-variant-numeric:tabular-nums}
-.enlace-suave{align-self:center;padding:.5rem .8rem;font:600 .98rem/1.2 var(--fuente-titulo);color:var(--tinta-suave);text-underline-offset:3px}
+.rsvp__error{margin:.45rem 0 0;font-size:.9rem;line-height:1.3;color:#c2412f}
+.rsvp input[aria-invalid="true"]{border-color:#e0675a;background:#fff6f4}
 .rsvp__aviso{margin:-.3rem 0 0;font-size:.85rem;text-align:center;color:var(--tinta-suave)}
 
 /* ---------- Álbum: fotos de la sesión (carril con scroll-snap nativo: se desliza con el dedo) ---------- */
@@ -559,16 +571,31 @@ a.regalo__marco:active .regalo__foto svg{transform:scale(1.08) rotate(-4deg)}
 /* ---------- Recuerdos tipo scrapbook (polaroids, estampilla y stickers que mandó la familia) ---------- */
 .recuerdo{position:absolute;z-index:1;height:auto;rotate:var(--giro,0deg)}
 img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
-.recuerdo--bingo,.recuerdo--bluey{width:min(34vw,175px,22svh)}
-.recuerdo--bingo{left:calc(50% - min(49vw,345px));top:5%;--giro:-8deg}
-.recuerdo--bluey{right:calc(50% - min(49vw,345px));top:11%;--giro:7deg}
+/* polaroids con fotos de Vasco, a los lados de los papeles */
+.recuerdo--foto{--pw:min(34vw,170px,21svh);width:var(--pw);margin:0;padding:calc(var(--pw) * .06) calc(var(--pw) * .06) calc(var(--pw) * .2);background:linear-gradient(#fff,#fbfaf6);border-radius:6px;box-shadow:0 1px 0 rgba(44,53,102,.06),0 12px 22px rgba(44,53,102,.24)}
+.recuerdo--foto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.recuerdo--foto figcaption{position:absolute;left:0;right:0;bottom:calc(var(--pw) * .045);text-align:center;font:700 calc(var(--pw) * .105)/1 var(--fuente-titulo);color:var(--azul-fuerte)}
+/* cinta adhesiva arriba */
+.recuerdo--foto::before{content:"";position:absolute;z-index:1;left:30%;top:-9px;width:40%;height:20px;border-radius:3px;rotate:-5deg;opacity:.92;background:repeating-linear-gradient(90deg,var(--c1) 0 8px,var(--c2) 8px 16px)}
+/* altas para que la leyenda no quede debajo de las hojas en el celular */
+.recuerdo--foto-izq{left:calc(50% - min(49vw,345px));top:4%;--giro:-8deg}
+.recuerdo--foto-der{right:calc(50% - min(49vw,345px));top:7.5%;--giro:7deg}
 .recuerdo--flores{left:calc(50% - min(48vw,330px));bottom:7%;width:min(25vw,130px,16svh);z-index:3;--giro:-8deg}
 .recuerdo--arcoiris{right:calc(50% - min(48vw,330px));bottom:8%;width:min(27vw,140px,17svh);z-index:3;--giro:6deg}
+/* pantallas bajas (celular con barras del navegador o de WhatsApp): polaroids más chicas
+   y las pegatinas de abajo más al borde, para que nada se pise con las hojas.
+   Va después de las reglas de arriba para ganarles. */
+@media (max-height:720px){
+  .recuerdo--foto{--pw:min(28vw,150px,15svh)}
+  .recuerdo--foto-der{top:5%}
+  .recuerdo--flores,.recuerdo--arcoiris{bottom:1%}
+}
 .polaroid--3{--giro:7deg}
 .polaroid--4{--giro:-8deg}
-/* pegatinas de palabras pegadas en las esquinas del pergamino (van dentro de .pergamino-ancla) */
+/* pegatinas de palabras pegadas en las esquinas de los papeles (van dentro de .papeles-ancla) */
 .palabra{z-index:3;padding:.42em .9em;border-radius:999px;font:700 clamp(.82rem,3.7vw,1.02rem)/1 var(--fuente-titulo);letter-spacing:.01em;white-space:nowrap;color:#fff;background:var(--c);box-shadow:0 0 0 3px #fff,0 5px 0 3px rgba(44,53,102,.12),0 10px 16px rgba(44,53,102,.2);cursor:pointer;user-select:none;-webkit-user-select:none}
-.palabra--der{right:-12%;top:-12px;--giro:9deg}
+/* abajo a la derecha: arriba chocaba con la polaroid de la derecha y tapaba su leyenda */
+.palabra--der{right:-10%;bottom:-14px;--giro:-7deg}
 .palabra--izq{left:-11%;top:57%;--giro:-12deg}
 .polaroid.sin-foto{display:none}
 .papel__uno img{display:block;height:1em;width:auto;margin:0 auto;filter:drop-shadow(0 .05em .06em rgba(44,53,102,.25))}
@@ -583,9 +610,21 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 .rsvp-marco{position:relative;margin-top:1.6rem}
 .rsvp-marco .rsvp{margin-top:0}
 .estampilla{position:absolute;z-index:3;top:-18px;right:-16px;width:clamp(58px,16vw,84px);height:auto;--giro:9deg;rotate:var(--giro);filter:drop-shadow(0 6px 8px rgba(44,53,102,.3))}
-/* Bluey en bici cruza sobre el borde de nubes (el script la mueve con el scroll) */
-.bici{position:absolute;z-index:3;left:0;bottom:calc(var(--w) * .03);width:clamp(84px,23vw,150px);height:auto;filter:drop-shadow(0 8px 8px rgba(44,53,102,.22));animation:bache .42s var(--ease-in-out) infinite alternate}
-@keyframes bache{from{translate:0 0}to{translate:0 -4px}}
+/* La bici cruza sobre el borde de nubes hacia donde mira (de derecha a izquierda); el
+   script la mueve con el scroll y le pone .en-marcha mientras avanza: ahí da botes y levanta polvo */
+.bici{position:absolute;z-index:3;left:0;bottom:calc(var(--w) * .03);width:clamp(84px,23vw,150px)}
+.bici__img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(44,53,102,.22));transform-origin:53% 92%;animation:bache 1.2s var(--ease-in-out) infinite alternate}
+.bici.en-marcha .bici__img{animation:bache-rapido .19s var(--ease-in-out) infinite alternate}
+@keyframes bache{from{translate:0 0}to{translate:0 -2px}}
+@keyframes bache-rapido{from{translate:0 0;transform:rotate(0)}to{translate:0 -5px;transform:rotate(1.5deg)}}
+/* nubecitas de polvo detrás de la rueda trasera (a la derecha, porque avanza a la izquierda) */
+.bici__polvo{position:absolute;left:58%;bottom:2%;width:40%;height:30%;pointer-events:none}
+/* contorno tostado: sobre las nubes color crema el polvo blanco solo no se veía */
+.bici__polvo i{position:absolute;left:0;bottom:0;width:34%;aspect-ratio:1;border-radius:50%;background:#fffaf0;opacity:0;box-shadow:0 0 0 2px rgba(200,160,100,.5),0 2px 4px rgba(44,53,102,.12)}
+.bici.en-marcha .bici__polvo i{animation:polvo .6s var(--ease-out) infinite}
+.bici.en-marcha .bici__polvo i:nth-child(2){animation-delay:-.2s;width:26%}
+.bici.en-marcha .bici__polvo i:nth-child(3){animation-delay:-.4s;width:20%}
+@keyframes polvo{0%{opacity:.95;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(170%,-60%) scale(1.25)}}
 /* hojas que flotan detrás de los regalos */
 .regalos .contenedor{position:relative;z-index:1}
 .regalos__hoja{position:absolute;z-index:0;width:clamp(96px,27vw,180px);height:auto;pointer-events:none;rotate:var(--giro);filter:drop-shadow(0 8px 10px rgba(80,110,40,.18))}
@@ -1004,7 +1043,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 </section>
 
 <!-- =====================================================================
-     2 · PERGAMINO que se desenrolla + fotos
+     2 · PAPELES: la invitación escrita a mano + dos polaroids de Vasco
      ===================================================================== -->
 <section class="escena invitacion" id="invitacion" aria-labelledby="t-invitacion">
   <div class="escena__fija">
@@ -1016,15 +1055,25 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     <span class="destello" style="right:calc(50% - min(41vw,260px));top:50%;--t:16px;--r:1s" aria-hidden="true"><svg><use href="#destello"/></svg></span>
     <span class="destello" style="left:calc(50% - min(42vw,270px));top:72%;--t:14px;--r:1.7s;color:var(--rosa)" aria-hidden="true"><svg><use href="#destello"/></svg></span>
 
-    <img class="recuerdo recuerdo--bingo pegatina-viva" src="assets/recuerdos/polaroid-bingo.webp" alt="" width="445" height="559" decoding="async" onerror="this.hidden=true">
-    <img class="recuerdo recuerdo--bluey pegatina-viva" src="assets/recuerdos/polaroid-bluey.webp" alt="" width="443" height="554" decoding="async" onerror="this.hidden=true">
+    <figure class="recuerdo recuerdo--foto recuerdo--foto-izq pegatina-viva" style="--c1:#8fd3f7;--c2:#dff3fd">
+      <img src="assets/fotos/polaroid-1.webp" alt="Vasco Joaquín gateando hacia la cámara" width="640" height="640" decoding="async" onerror="this.parentNode.hidden=true">
+      <figcaption>¡Hola!</figcaption>
+    </figure>
+    <figure class="recuerdo recuerdo--foto recuerdo--foto-der pegatina-viva" style="--c1:#f7a8c4;--c2:#fde0ea">
+      <img src="assets/fotos/polaroid-2.webp" alt="Vasco Joaquín gateando y mirando a la cámara" width="640" height="640" decoding="async" onerror="this.parentNode.hidden=true">
+      <figcaption>Vasquito</figcaption>
+    </figure>
 
-    <div class="pergamino-ancla">
+    <div class="papeles-ancla">
       <span class="palabra palabra--der recuerdo pegatina-viva" style="--c:var(--azul-boton)" aria-hidden="true">¡Mi 1er cumple!</span>
       <span class="palabra palabra--izq recuerdo pegatina-viva" style="--c:var(--coral)" aria-hidden="true">¡Guau!</span>
-      <div class="pergamino">
-      <div class="rodillo rodillo--arriba"></div>
+      <div class="papeles">
+      <!-- hojas de atrás: se abren en abanico con el scroll. Trazo a mano (el contorno no se
+           deforma porque usa vector-effect) -->
+      <svg class="papeles__hoja papeles__hoja--1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 2.6Q28 1.2 50 2.2T97 2Q98.2 26 97.2 50T97.6 97.4Q72 98.6 50 97.6T2.4 97.8Q1.4 74 2.6 50T3 2.6Z"/></svg>
+      <svg class="papeles__hoja papeles__hoja--2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2.6 2.2Q26 3 50 2T97.4 2.8Q98.4 30 97.6 52T97 97.6Q74 96.8 50 97.8T2.8 97.2Q1.8 72 2.8 48T2.6 2.2Z"/></svg>
       <div class="papel">
+        <svg class="papel__fondo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2.5 2.2Q30 1.4 52 2.4T97.6 1.8Q98.4 30 97.4 55T98 97.8Q70 98.6 48 97.6T2.2 98.2Q1.4 70 2.6 45T2.5 2.2Z"/></svg>
         <svg class="papel__adorno papel__adorno--1" aria-hidden="true"><use href="#destello"/></svg>
         <svg class="papel__adorno papel__adorno--2" aria-hidden="true"><use href="#destello"/></svg>
         <svg class="papel__adorno papel__adorno--3" aria-hidden="true"><use href="#destello"/></svg>
@@ -1039,7 +1088,6 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
         </h2>
         <p class="papel__nota">¡Ven a celebrarlo conmigo!</p>
       </div>
-      <div class="rodillo rodillo--abajo"></div>
     </div></div>
 
     <img class="recuerdo recuerdo--flores pegatina-viva" src="assets/stickers/flores.webp" alt="" width="307" height="319" decoding="async" onerror="this.hidden=true">
@@ -1116,6 +1164,12 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     </div>
 
     <p class="detalles__direccion" id="lugar-direccion" data-aparece>Calle Hualgayoc 114, Santa Anita</p>
+    <div class="detalles__acciones detalles__acciones--mapa" data-aparece>
+      <a class="boton" id="btn-mapa" href="https://www.google.com/maps" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>
+        Cómo llegar
+      </a>
+    </div>
 
     <p class="cuenta__titulo" id="cuenta-titulo" data-aparece>Faltan</p>
     <div class="cuenta" id="cuenta" data-aparece role="timer" aria-labelledby="cuenta-titulo">
@@ -1126,17 +1180,17 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     </div>
 
     <div class="detalles__acciones" data-aparece>
-      <a class="boton" id="btn-mapa" href="https://www.google.com/maps" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>
-        Cómo llegar
-      </a>
       <a class="boton boton--claro" id="btn-agenda" href="https://calendar.google.com/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v9H5z"/></svg>
-        Agendar
+        Agrega a mi calendario
       </a>
     </div>
   </div>
-  <img class="bici pegatina-viva" id="bici" src="assets/stickers/bici.webp" alt="" width="442" height="414" loading="lazy" decoding="async" onerror="this.hidden=true">
+  <!-- la bici mira a la izquierda, así que avanza de derecha a izquierda; el polvo sale de la rueda de atrás -->
+  <div class="bici" id="bici" aria-hidden="true">
+    <span class="bici__polvo"><i></i><i></i><i></i></span>
+    <img class="bici__img pegatina-viva" src="assets/stickers/bici.webp" alt="" width="442" height="414" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true">
+  </div>
   <div class="borde borde--abajo" aria-hidden="true"><svg viewBox="0 0 1200 170"><use href="#borde-nubes"/></svg></div>
 </section>
 
@@ -1151,6 +1205,24 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     <h2 class="titulo" id="t-regalos" data-aparece>Regalitos sugeridos</h2>
     <p class="bajada" data-aparece>Tu compañía es mi mejor regalo. Pero si quieres traerme un detallito, aquí van algunas ideas:</p>
     <ul class="regalos__lista" id="lista-regalos"></ul>
+    <!-- Yape para los ahorritos: se muestra solo cuando existe el QR (CONFIG.yape.qr) -->
+    <div class="yape" id="yape" hidden>
+      <svg class="yape__chanchito" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32.5" cy="9" r="6" fill="#ffd25a" stroke="#e3a93a" stroke-width="2"/>
+        <ellipse cx="32" cy="38" rx="23" ry="17" fill="#f7a8c4" stroke="#d9789d" stroke-width="2"/>
+        <path d="M17 26l-3-9 10 5" fill="#f7a8c4" stroke="#d9789d" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="52" cy="38" rx="6" ry="7" fill="#fbc6da" stroke="#d9789d" stroke-width="2"/>
+        <circle cx="50.5" cy="36" r="1.4" fill="#b85c80"/><circle cx="50.5" cy="40.5" r="1.4" fill="#b85c80"/>
+        <circle cx="41" cy="31" r="2.2" fill="#2c3566"/>
+        <rect x="18" y="51" width="7" height="8" rx="2.5" fill="#f7a8c4" stroke="#d9789d" stroke-width="2"/>
+        <rect x="38" y="51" width="7" height="8" rx="2.5" fill="#f7a8c4" stroke="#d9789d" stroke-width="2"/>
+        <path d="M10 36q-5 0-4-5" fill="none" stroke="#d9789d" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="27" y="22" width="11" height="3" rx="1.5" fill="#b85c80"/>
+      </svg>
+      <h3 class="yape__titulo">Para mis ahorritos</h3>
+      <p class="yape__texto">Si prefieres, también puedes yapear aquí.</p>
+      <img class="yape__qr" id="yape-qr" alt="Código QR de Yape para los ahorritos de Vasco Joaquín" decoding="async">
+    </div>
     <p class="regalos__nota" data-aparece>¡Gracias por tanto cariño!</p>
   </div>
   <div class="borde borde--abajo" aria-hidden="true"><svg viewBox="0 0 1200 170"><use href="#borde-nubes"/></svg></div>
@@ -1175,22 +1247,22 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       </p>
       <div>
         <label for="rsvp-nombre">Tu nombre</label>
-        <input id="rsvp-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" placeholder="Ej.: Tía Carla">
+        <input id="rsvp-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" placeholder="Ej.: Tía Carla" aria-describedby="rsvp-error">
+        <p class="rsvp__error" id="rsvp-error" role="alert" hidden>Escribe tu nombre para saber quién confirma.</p>
       </div>
       <div class="contador">
-        <span class="contador__eti" id="eti-cuantos">¿Cuántos vienen?</span>
+        <span class="contador__eti" id="eti-cuantos">¿Cuántos vienen contigo?</span>
         <div class="contador__control" role="group" aria-labelledby="eti-cuantos">
           <button type="button" id="menos" aria-label="Uno menos">−</button>
-          <output id="cuantos" aria-live="polite">2</output>
+          <output id="cuantos" aria-live="polite">0</output>
           <button type="button" id="mas" aria-label="Uno más">+</button>
         </div>
       </div>
-      <a class="boton boton--whatsapp" id="btn-si" href="https://wa.me/" target="_blank" rel="noopener">
+      <a class="boton boton--whatsapp" id="btn-si" href="https://wa.me/51987975486" target="_blank" rel="noopener">
         <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-whatsapp"/></svg>
         ¡Sí, voy!
       </a>
       <p class="rsvp__aviso">Se abrirá WhatsApp con el mensaje listo para enviar.</p>
-      <a class="enlace-suave" id="btn-no" href="https://wa.me/" target="_blank" rel="noopener">No podré ir</a>
     </form>
     </div>
   </div>
@@ -1278,7 +1350,9 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 
     // WhatsApp que recibe las confirmaciones: solo dígitos, con código de país.
     // Ejemplo Perú: '51987654321'. Vacío = el invitado elige a quién enviarlo.
-    whatsapp: '',
+    whatsapp: '51987975486',
+    // Cómo lo llaman en el mensaje de confirmación ("…el cumple de Vasquito")
+    apodo: 'Vasquito',
     confirmarHasta: '2026-12-15',   // AAAA-MM-DD, o '' para no mostrar fecha límite
 
     // Música de fondo: pon tu archivo en assets/audio/ con este nombre.
@@ -1291,7 +1365,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       // Imagen SIN cielo (fondo transparente): el cielo, el sol y las nubes son vectoriales
       // y van detrás, cada uno en su capa. casa-colina.webp es la original con cielo.
       heroe: 'assets/escena/casa-colina-recorte.webp',
-      pergamino: '',                                   // fondo detrás del pergamino
+      papeles: '',                                     // fondo detrás de los papeles de la invitación
       despedida: ''                                    // vacío: la escena final va sin casa (más despejada)
     },
 
@@ -1317,7 +1391,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       bingo: 'assets/poses/bingo-fiesta.webp'
     },
 
-    // Fotos de Vasco (sesión de 1 añito): arman el álbum deslizable que va después del pergamino.
+    // Fotos de Vasco (sesión de 1 añito): arman el álbum deslizable que va después de los papeles.
     // "pie" se escribe en la polaroid; "alt" describe la foto para quien usa lector de pantalla.
     // Recortadas en vertical 4:5 (720×900) y sin metadatos de la cámara.
     fotos: [
@@ -1331,14 +1405,17 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 
     // Regalos sugeridos. "imagen" es opcional (assets/regalos/…); sin imagen se usa el icono.
     // Iconos: ropa, juguete, libro, panal, peluche, sobre, regalo. "enlace" es opcional.
+    // producto: true = foto de producto con fondo blanco (se muestra entera, sin recortar).
     regalos: [
-      { nombre: 'Ropita',              nota: 'Talla 18–24 meses',  icono: 'ropa',    imagen: '', enlace: '' },
-      { nombre: 'Juguetes didácticos', nota: 'Para 1 a 2 años',    icono: 'juguete', imagen: '', enlace: '' },
-      { nombre: 'Cuentos',             nota: 'De tela o de cartón', icono: 'libro',   imagen: '', enlace: '' },
-      { nombre: 'Pañales',             nota: 'Talla XG',           icono: 'panal',   imagen: '', enlace: '' },
-      { nombre: 'Peluches',            nota: 'Bien suavecitos',    icono: 'peluche', imagen: '', enlace: '' },
-      { nombre: 'Lluvia de sobres',    nota: 'Para sus ahorritos', icono: 'sobre',   imagen: '', enlace: '' }
-    ]
+      { nombre: 'Ropita',                  nota: 'Talla 18–24 meses',        icono: 'ropa',    imagen: '', enlace: '' },
+      { nombre: 'Juguetes didácticos',     nota: 'Para 1 a 2 años',          icono: 'juguete', imagen: '', enlace: '' },
+      { nombre: 'Pañales Ninet XL',        nota: 'Paquete rojo · talla XL',  icono: 'panal',   imagen: 'assets/regalos/panales-ninet-xl.webp', producto: true, enlace: '' },
+      { nombre: 'Toallitas húmedas Ninet', nota: 'Clásicas',                 icono: 'regalo',  imagen: 'assets/regalos/toallitas-ninet.webp', producto: true, enlace: '' }
+    ],
+
+    // Yape para los ahorritos: guarda la captura del QR de Yape en assets/regalos/ y pon
+    // aquí su ruta (ej.: 'assets/regalos/yape-qr.png'). Vacío = el bloque no aparece.
+    yape: { qr: '' }
   };
 
   /* ---------- utilidades ---------- */
@@ -1473,8 +1550,13 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       if (r.imagen) {
         var img = new Image();
         img.alt = '';
-        img.loading = 'lazy';
-        img.onload = function () { foto.innerHTML = ''; foto.appendChild(img); };
+        img.decoding = 'async';
+        // sin loading="lazy": la imagen se crea suelta y se pega al cargar
+        img.onload = function () {
+          foto.innerHTML = '';
+          if (r.producto) foto.classList.add('regalo__foto--producto');
+          foto.appendChild(img);
+        };
         img.src = r.imagen;
       }
       var nombre = document.createElement('h3');
@@ -1487,6 +1569,20 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       li.appendChild(marco);
       lista.appendChild(li);
     });
+  }
+
+  /* Yape: el bloque solo aparece cuando el QR carga. Al aparecer la página crece, así que
+     se recalculan los puntos de las animaciones que dependen del scroll. */
+  function pintarYape() {
+    var caja = id('yape'), y = CONFIG.yape || {};
+    if (!caja || !y.qr) return;
+    var img = new Image();
+    img.onload = function () {
+      id('yape-qr').src = y.qr;
+      caja.hidden = false;
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    };
+    img.src = y.qr;
   }
 
   function cargarImagen(src, listo) {
@@ -1503,7 +1599,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       $('.escena-real__img').style.backgroundImage = 'url("' + src + '")';
       id('inicio').classList.add('con-escena-real');
     });
-    cargarImagen(e.pergamino, function (src) {
+    cargarImagen(e.papeles, function (src) {
       var fondo = $('#invitacion .escena__fija');
       raiz.classList.add('con-serie');
       fondo.style.backgroundImage = 'url("' + src + '")';
@@ -1705,24 +1801,43 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
      3 · CONFIRMACIÓN POR WHATSAPP
      =================================================================== */
   function iniciarConfirmacion() {
-    var campo = id('rsvp-nombre'), salida = id('cuantos'), si = id('btn-si'), no = id('btn-no');
-    var cuantos = 2;
+    var campo = id('rsvp-nombre'), salida = id('cuantos'), si = id('btn-si'), error = id('rsvp-error');
+    var acompanan = 0;   // invitados que vienen con quien confirma (sin contarle)
     var numero = String(CONFIG.whatsapp || '').replace(/\D/g, '');
+    var apodo = CONFIG.apodo || CONFIG.nombre;
     function enlace(texto) { return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto); }
-    function actualizar() {
-      var quien = campo.value.trim();
-      var saludo = '¡Hola!' + (quien ? ' Soy ' + quien + ' 👋' : '');
-      si.href = enlace(saludo + ' Confirmo que vamos al primer cumple de ' + CONFIG.nombre + ' 🎉 ' +
-        (cuantos === 1 ? 'Voy yo.' : 'Seremos ' + cuantos + '.') + ' ¡Nos vemos el domingo!');
-      no.href = enlace(saludo + ' Esta vez no podré ir al cumple de ' + CONFIG.nombre +
-        ', ¡pero le mando un abrazo enorme! 💙');
-      salida.textContent = cuantos;
+    // Ej.: "Confirmo mi asistencia: Tía Carla. Vengo con 3 invitados y estaré allí para celebrar el cumple de Vasquito 🎉"
+    function mensaje() {
+      var quien = campo.value.trim().replace(/\s+/g, ' ');
+      var texto = 'Confirmo mi asistencia: ' + quien + '.';
+      if (acompanan > 0) {
+        texto += ' Vengo con ' + acompanan + (acompanan === 1 ? ' invitado' : ' invitados') +
+          ' y estaré allí para celebrar el cumple de ' + apodo + ' 🎉';
+      } else {
+        texto += ' ¡Estaré allí para celebrar el cumple de ' + apodo + '! 🎉';
+      }
+      return texto;
     }
-    id('menos').addEventListener('click', function () { cuantos = Math.max(1, cuantos - 1); actualizar(); });
-    id('mas').addEventListener('click', function () { cuantos = Math.min(15, cuantos + 1); actualizar(); });
-    campo.addEventListener('input', actualizar);
+    function actualizar() {
+      si.href = enlace(mensaje());
+      salida.textContent = acompanan;
+    }
+    function marcarError(hay) {
+      error.hidden = !hay;
+      if (hay) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
+    }
+    id('menos').addEventListener('click', function () { acompanan = Math.max(0, acompanan - 1); actualizar(); });
+    id('mas').addEventListener('click', function () { acompanan = Math.min(15, acompanan + 1); actualizar(); });
+    campo.addEventListener('input', function () { if (campo.value.trim()) marcarError(false); actualizar(); });
     id('rsvp').addEventListener('submit', function (e) { e.preventDefault(); campo.blur(); });
-    si.addEventListener('click', function () {
+    // sin nombre no se abre WhatsApp: el mensaje no diría quién confirma
+    si.addEventListener('click', function (e) {
+      if (!campo.value.trim()) {
+        e.preventDefault();
+        marcarError(true);
+        campo.focus();
+        return;
+      }
       var r = si.getBoundingClientRect();
       confeti(r.left + r.width / 2, r.top, 40);
     });
@@ -2090,7 +2205,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 
     /* Hero: cada capa se mueve a su ritmo (el sol y las nubes lejanas suben despacio,
        las nubes grandes se abren hacia los lados) y el banco de nubes sube con el título.
-       Al terminar, el pergamino ya viene montado encima: no queda hueco vacío. */
+       Al terminar, los papeles ya vienen montados encima: no queda hueco vacío. */
     var escenario = $('#inicio .escena__fija');
     gsap.timeline({
       defaults: { ease: 'none' },
@@ -2108,44 +2223,53 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       .to('#inicio .personajes', { yPercent: 55, ease: 'power1.in' }, 0)
       .to('.capa--nubes-frente', { y: function () { return -escenario.offsetHeight * 0.5; }, ease: 'power1.in' }, 0);
 
-    /* Pergamino: se desenrolla con el scroll y luego llegan las fotos.
-       Los estados iniciales van con gsap.set (fuera del timeline) para que
-       ScrollTrigger.refresh() no los deshaga. */
-    var papel = $('.papel');
-    function alto() { return papel.offsetHeight - 12; }
-    // polaroids, fotos y pegatinas llegan volando desde su lado
-    function aLaDerecha(el) { return /--bluey|--arcoiris|polaroid--4|palabra--der/.test(el.className); }
+    /* Papeles: la hoja sube, las de atrás se abren en abanico y el texto aparece renglón
+       a renglón; luego llegan las polaroids. Los estados iniciales van con gsap.set (fuera
+       del timeline) para que ScrollTrigger.refresh() no los deshaga. */
+    var papeles = $('.papeles');
+    var renglones = $$('.papel__antes, .papel__texto > span:not(.papel__uno), .papel__nota');
+    // polaroids y pegatinas llegan volando desde su lado
+    function aLaDerecha(el) { return /--foto-der|--arcoiris|palabra--der/.test(el.className); }
     gsap.set('.recuerdo', {
       autoAlpha: 0, scale: 0.6, y: 70,
       x: function (i, el) { return aLaDerecha(el) ? 150 : -150; },
       rotation: function (i, el) { return giro(el) + (aLaDerecha(el) ? 26 : -26); }
     });
+    gsap.set('.papeles__hoja', { x: 0, y: 0, xPercent: 0, yPercent: 0, rotation: 0 });
+    gsap.set(renglones, { autoAlpha: 0, y: 14 });
     gsap.set('.papel__uno', { scale: 0.7, rotation: -14 });
     gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: '#invitacion', start: 'top 45%', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true }
     })
-      .fromTo('.pergamino', { y: function () { return alto() / 2; } }, { y: 0, duration: 0.45 }, 0)
-      .fromTo(papel, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45 }, 0)
-      .fromTo('.rodillo--abajo', { y: function () { return -alto(); } }, { y: 0, duration: 0.45 }, 0)
+      .fromTo(papeles, { y: function () { return papeles.offsetHeight * 0.3; }, rotation: -3 }, { y: 0, rotation: 0, duration: 0.4 }, 0)
+      .to('.papeles__hoja--1', { xPercent: -5, yPercent: -2.5, rotation: -6, duration: 0.3, ease: 'back.out(1.7)' }, 0.1)
+      .to('.papeles__hoja--2', { xPercent: 4.5, yPercent: 2, rotation: 5, duration: 0.3, ease: 'back.out(1.7)' }, 0.14)
+      .to(renglones, { autoAlpha: 1, y: 0, duration: 0.1, stagger: 0.035, ease: 'power2.out' }, 0.12)
       .to('.papel__uno', { scale: 1, rotation: 0, duration: 0.14, ease: 'back.out(2)' }, 0.27)
       .to('.indicador', { autoAlpha: 0, duration: 0.08 }, 0.06)
       .to('.invitacion .nubecita', { x: function (i) { return i % 2 ? -70 : 70; }, duration: 1 }, 0)
       .to('.recuerdo', { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: function (i, el) { return giro(el); }, duration: 0.16, stagger: 0.085, ease: 'back.out(1.4)' }, 0.5);
 
-    /* El pergamino asoma antes: mientras la sección entra sube a medio ritmo del scroll
-       (parallax), así no queda cielo vacío entre el título y el pergamino. */
+    /* Los papeles asoman antes: mientras la sección entra suben a medio ritmo del scroll
+       (parallax), así no queda cielo vacío entre el título y los papeles. */
     var escenarioInv = $('#invitacion .escena__fija');
-    gsap.fromTo('.pergamino-ancla', { y: function () { return -escenarioInv.offsetHeight * 0.4; } }, {
+    gsap.fromTo('.papeles-ancla', { y: function () { return -escenarioInv.offsetHeight * 0.4; } }, {
       y: 0, ease: 'none',
       scrollTrigger: { trigger: '#invitacion', start: 'top 80%', end: 'top top', scrub: 0.5, invalidateOnRefresh: true }
     });
 
-    /* Bluey en bici cruza el borde de nubes mientras bajas */
-    var bici = id('bici');
-    if (bici) gsap.fromTo(bici, { x: function () { return -bici.offsetWidth * 1.1; } }, {
-      x: function () { return document.documentElement.clientWidth + 10; }, ease: 'none',
-      scrollTrigger: { trigger: '.detalles', start: 'bottom 100%', end: 'bottom 10%', scrub: 0.6, invalidateOnRefresh: true }
+    /* La bici cruza el borde de nubes mientras bajas, en el sentido en que mira
+       (de derecha a izquierda). Mientras avanza lleva .en-marcha: botes rápidos y polvo. */
+    var bici = id('bici'), parada = 0;
+    if (bici) gsap.fromTo(bici, { x: function () { return document.documentElement.clientWidth + 10; } }, {
+      x: function () { return -bici.offsetWidth * 1.1; }, ease: 'none',
+      scrollTrigger: { trigger: '.detalles', start: 'bottom 100%', end: 'bottom 10%', scrub: 0.6, invalidateOnRefresh: true },
+      onUpdate: function () {
+        bici.classList.add('en-marcha');
+        clearTimeout(parada);
+        parada = setTimeout(function () { bici.classList.remove('en-marcha'); }, 160);
+      }
     });
     /* hojas de regalos: parallax suave */
     gsap.to('.regalos__hoja', { yPercent: -60, ease: 'none', scrollTrigger: { trigger: '.regalos', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -2187,6 +2311,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
   seguro('contenido', pintarContenido);
   seguro('fotos', pintarFotos);
   seguro('regalos', pintarRegalos);
+  seguro('yape', pintarYape);
   seguro('personajes', clonarPersonajes);
   seguro('personajes vivos', iniciarPersonajesVivos);
   seguro('pegatinas', iniciarPegatinas);
