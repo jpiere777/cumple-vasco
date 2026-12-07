@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>¡Vasco Joaquín cumple 1 añito!</title>
-<meta name="description" content="Estás invitado al primer cumple de Vasco Joaquín: domingo 20 de diciembre, 7:00 p. m., en Santa Anita. Abre la invitación y confirma por WhatsApp.">
+<meta name="description" content="Estás invitado al primer cumple de Vasco Joaquín: sábado 19 de diciembre, 5:30 p. m., en Santa Anita. Abre la invitación y confirma por WhatsApp.">
 <meta property="og:title" content="¡Vasco Joaquín cumple 1 añito!">
-<meta property="og:description" content="Domingo 20 de diciembre · 7:00 p. m. · Santa Anita. ¡Abre tu invitación!">
+<meta property="og:description" content="Sábado 19 de diciembre · 5:30 p. m. · Santa Anita. ¡Abre tu invitación!">
 <meta property="og:type" content="website">
 <!-- Vista previa al compartir el enlace por WhatsApp. Si cambia la dirección de la página, cambia estas dos URL. -->
 <meta property="og:url" content="https://jpiere777.github.io/cumple-vasco/">
@@ -132,8 +132,11 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 /* =====================================================================
    PUERTA DE NUBES (intro)
    ===================================================================== */
-.puerta{display:none;position:fixed;inset:0;z-index:50;overflow:hidden;touch-action:none;background:var(--cielo)}
+.puerta{display:none;position:fixed;inset:0;z-index:50;overflow:hidden;touch-action:none}
 .js .puerta{display:block}
+/* el cielo de la puerta va en su propia capa: al abrir se desvanece y deja ver el hero
+   mientras las nubes se apartan (si fuera el fondo de .puerta taparía todo hasta el final) */
+.puerta__fondo{position:absolute;inset:0;background:var(--cielo)}
 /* Cada hoja es una pared de nube: cuerpo con volumen + borde de bultos vectoriales con sombra */
 /* los bordes quedan a 50 px del centro: los bultos de ambas hojas se entrelazan en la costura */
 .puerta__hoja{position:absolute;top:0;bottom:0;width:calc(54% - 50px);will-change:transform}
@@ -152,7 +155,7 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 .puerta .banderines{position:absolute;left:0;right:0;top:0;height:clamp(58px,11vw,96px)}
 /* halo blanco detrás del texto para que se lea sobre la costura de las nubes */
 .puerta__centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:1.5rem;text-align:center;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.7) 60%,rgba(255,255,255,0))}
-.puerta__guau{font:700 clamp(3.4rem,19vw,6rem)/1 var(--fuente-titulo);animation:menear 2.8s ease-in-out infinite}
+.puerta__saludo{font:700 clamp(3.4rem,19vw,6rem)/1 var(--fuente-titulo);animation:menear 2.8s ease-in-out infinite}
 @keyframes menear{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.03)}}
 .puerta__pre{margin-top:.35rem;font:600 clamp(1.25rem,6vw,1.9rem)/1.15 var(--fuente-titulo);color:var(--tinta)}
 .sello{position:relative;margin-top:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.95rem;padding:0;border:0;background:none;font:600 1.2rem/1 var(--fuente-titulo);color:var(--azul-hondo);cursor:pointer}
@@ -227,15 +230,19 @@ button,.boton,.sello,.sonido,.personaje{-webkit-user-select:none;user-select:non
 .heroe__nombre{font-size:clamp(2.4rem,min(15vw,7.8svh),5.8rem);line-height:.95;letter-spacing:.005em}
 .heroe__nombre span{display:block}
 /* "¡Cumplo 1 añito!" como cinta con las puntas dobladas */
-.heroe__post{position:relative;margin-top:.5em;padding:.36em 1.15em;border-radius:10px;font-size:clamp(1rem,min(4.8vw,2.9svh),1.45rem);font-weight:600;color:#7a4a00;background:linear-gradient(#ffe48c,#ffcb45);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 3px 0 #e0a52f,0 8px 16px rgba(224,165,47,.3)}
-.heroe__post::before,.heroe__post::after{content:"";position:absolute;z-index:-1;top:.38em;bottom:-.38em;width:1.35em;background:linear-gradient(#f5b941,#e39a2c)}
-.heroe__post::before{left:-.95em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,32% 50%)}
-.heroe__post::after{right:-.95em;clip-path:polygon(0 0,100% 0,68% 50%,100% 100%,0 100%)}
+/* .heroe__post es solo el envoltorio que anima la entrada; la cinta va dentro para que
+   sus puntas (z-index:-1) sigan detrás aunque el envoltorio tenga transform u opacidad */
+.heroe__post{display:block;margin-top:.5em;font-size:clamp(1rem,min(4.8vw,2.9svh),1.45rem);font-weight:600}
+.heroe__cinta{position:relative;display:inline-block;padding:.36em 1.15em;border-radius:10px;color:#7a4a00;background:linear-gradient(#ffe48c,#ffcb45);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 3px 0 #e0a52f,0 8px 16px rgba(224,165,47,.3)}
+.heroe__cinta::before,.heroe__cinta::after{content:"";position:absolute;z-index:-1;top:.38em;bottom:-.38em;width:1.35em;background:linear-gradient(#f5b941,#e39a2c)}
+.heroe__cinta::before{left:-.95em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,32% 50%)}
+.heroe__cinta::after{right:-.95em;clip-path:polygon(0 0,100% 0,68% 50%,100% 100%,0 100%)}
 .heroe__texto .destello{color:var(--amarillo)}
 .bajar{display:inline-flex;flex-direction:column;align-items:center;gap:.1rem;margin-top:.7rem;padding:.3rem .8rem;font:600 .85rem/1 var(--fuente-titulo);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--tinta-suave)}
 .bajar svg{width:26px;height:26px;animation:rebote 1.6s var(--ease-in-out) infinite}
 @keyframes rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-@media (min-width:640px){.heroe__nombre span{display:inline}}
+/* inline-block (no inline) para que cada palabra pueda animarse con transform */
+@media (min-width:640px){.heroe__nombre span{display:inline-block}}
 @media (max-height:560px){.bajar{display:none}}
 
 /* ---------- Escenario real: imagen de la serie como fondo del hero ---------- */
@@ -835,6 +842,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
      PUERTA DE NUBES — se abre al tocar (también arranca la música)
      ===================================================================== -->
 <div class="puerta" id="puerta">
+  <div class="puerta__fondo"></div>
   <div class="puerta__hoja puerta__hoja--izq"><svg class="puerta__borde" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-borde-puerta)"/></svg></div>
   <div class="puerta__hoja puerta__hoja--der"><svg class="puerta__borde" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-borde-puerta)"/></svg></div>
   <div class="puerta__nube puerta__nube--izq puerta__nube--1" aria-hidden="true"><svg viewBox="0 0 240 162"><use href="#nube-tenue"/></svg></div>
@@ -847,7 +855,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     <span class="destello puerta__adorno" style="right:16%;top:26%;--t:16px;--r:.8s;color:var(--rosa)" aria-hidden="true"><svg><use href="#destello"/></svg></span>
     <span class="destello puerta__adorno" style="left:22%;bottom:24%;--t:14px;--r:1.4s;color:var(--azul)" aria-hidden="true"><svg><use href="#destello"/></svg></span>
     <span class="destello puerta__adorno" style="right:20%;bottom:30%;--t:20px;--r:.4s;color:var(--amarillo)" aria-hidden="true"><svg><use href="#destello"/></svg></span>
-    <p class="puerta__guau pegatina">¡Guau!</p>
+    <p class="puerta__saludo pegatina">¡Hola!</p>
     <p class="puerta__pre">Llegó una invitación para ti</p>
     <button class="sello" id="abrir" type="button">
       <span class="sello__disco"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#huella"/></svg></span>
@@ -1031,7 +1039,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
         <h1 class="heroe__titulo" id="titulo-principal" tabindex="-1">
           <span class="heroe__pre">¡Estás invitado a mi fiesta!</span>
           <span class="heroe__nombre pegatina"><span>Vasco</span> <span>Joaquín</span></span>
-          <span class="heroe__post">¡Cumplo 1 añito!</span>
+          <span class="heroe__post"><span class="heroe__cinta">¡Cumplo 1 añito!</span></span>
         </h1>
         <a class="bajar" href="#invitacion">Desliza
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1057,7 +1065,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 
     <figure class="recuerdo recuerdo--foto recuerdo--foto-izq pegatina-viva" style="--c1:#8fd3f7;--c2:#dff3fd">
       <img src="assets/fotos/polaroid-1.webp" alt="Vasco Joaquín gateando hacia la cámara" width="640" height="640" decoding="async" onerror="this.parentNode.hidden=true">
-      <figcaption>¡Hola!</figcaption>
+      <figcaption>¡Ya gateo!</figcaption>
     </figure>
     <figure class="recuerdo recuerdo--foto recuerdo--foto-der pegatina-viva" style="--c1:#f7a8c4;--c2:#fde0ea">
       <img src="assets/fotos/polaroid-2.webp" alt="Vasco Joaquín gateando y mirando a la cámara" width="640" height="640" decoding="async" onerror="this.parentNode.hidden=true">
@@ -1066,7 +1074,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
 
     <div class="papeles-ancla">
       <span class="palabra palabra--der recuerdo pegatina-viva" style="--c:var(--azul-boton)" aria-hidden="true">¡Mi 1er cumple!</span>
-      <span class="palabra palabra--izq recuerdo pegatina-viva" style="--c:var(--coral)" aria-hidden="true">¡Guau!</span>
+      <span class="palabra palabra--izq recuerdo pegatina-viva" style="--c:var(--coral)" aria-hidden="true">¡Hola!</span>
       <div class="papeles">
       <!-- hojas de atrás: se abren en abanico con el scroll. Trazo a mano (el contorno no se
            deforma porque usa vector-effect) -->
@@ -1127,8 +1135,8 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     <div class="detalles__tarjetas">
       <article class="tarjeta calendario" data-aparece>
         <div class="calendario__cabecera" id="cal-mes">Diciembre</div>
-        <div class="calendario__dia" id="cal-dia">20</div>
-        <div class="calendario__pie"><span id="cal-semana">Domingo</span><span id="cal-hora">7:00 p. m.</span></div>
+        <div class="calendario__dia" id="cal-dia">19</div>
+        <div class="calendario__pie"><span id="cal-semana">Sábado</span><span id="cal-hora">5:30 p. m.</span></div>
       </article>
 
       <article class="tarjeta lugar" data-aparece>
@@ -1318,7 +1326,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
   <img class="pie__familia pegatina-viva" src="assets/stickers/familia.webp" alt="" width="552" height="666" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
   <span class="pie__huella" aria-hidden="true" hidden><svg viewBox="0 0 64 64"><use href="#huella"/></svg></span>
   <p class="pie__titulo">¡Nos vemos en la fiesta!</p>
-  <p class="pie__fecha" id="pie-fecha">20 de diciembre · 7:00 p. m.</p>
+  <p class="pie__fecha" id="pie-fecha">Sábado 19 de diciembre · 5:30 p. m.</p>
   <p class="pie__lugar" id="pie-lugar">Calle Hualgayoc 114, Santa Anita</p>
   <div class="pie__puntos" aria-hidden="true"><i style="--c:#ee8272"></i><i style="--c:#ffd25a"></i><i style="--c:#8fd08a"></i><i style="--c:#8fd3f7"></i><i style="--c:#f7a8c4"></i></div>
   <p class="creditos">Invitación familiar, sin fines comerciales. Bluey y sus personajes pertenecen a Ludo Studio.</p>
@@ -1338,7 +1346,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     nombre: 'Vasco Joaquín',
 
     // Fecha y hora de la fiesta (hora local): AAAA-MM-DDTHH:MM
-    fecha: '2026-12-20T19:00',
+    fecha: '2026-12-19T17:30',
     duracionHoras: 4,
 
     lugar: {
@@ -2003,8 +2011,8 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
      cambian a la pose de fiesta y se tambalean con el scroll.
      =================================================================== */
   var FRASES = {
-    bluey: { base: ['¡Guau!', '¡Vamos a jugar!', '¡Vasco cumple 1!'], fiesta: ['¡Hay pastel!', '¡A la fiesta!'] },
-    bingo: { base: ['¡Guau, guau!', '¡Yupi!', '¡Te esperamos!'], fiesta: ['¡Mira mis globos!', '¡Fiesta!'] }
+    bluey: { base: ['¡Hola!', '¡Vamos a jugar!', '¡Vasco cumple 1!'], fiesta: ['¡Hay pastel!', '¡A la fiesta!'] },
+    bingo: { base: ['¡Hola, hola!', '¡Yupi!', '¡Te esperamos!'], fiesta: ['¡Mira mis globos!', '¡Fiesta!'] }
   };
   var pistaVista = false;
   function mostrarPista() {
@@ -2157,14 +2165,34 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     if (puerta) puerta.hidden = true;
     raiz.classList.remove('cerrado');
   }
+  /* Entrada del hero, por capas de atrás hacia delante, mientras la puerta se abre:
+     cielo → casa → banco de nubes → perritos → título → "Desliza".
+     Ojo: el scroll ya anima .sol (yPercent, scale), .escena-real, .nube-cielo (xPercent,
+     yPercent), .personajes y .capa--nubes-frente (y). Aquí solo se tocan propiedades u
+     elementos internos que ese timeline no usa, para que no se pisen. */
   function entradaHeroe() {
+    function desdeSuLado(i, el) {
+      var r = el.getBoundingClientRect();
+      return r.left + r.width / 2 < window.innerWidth / 2 ? -110 : 110;
+    }
     return gsap.timeline()
-      .from('.capa--colina svg', { yPercent: 7, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, 0)
-      .from('.escena-real__img', { scale: 1.12, duration: 1.6, ease: 'power3.out' }, 0)
-      .from('.heroe .sol', { scale: 0.6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.6)' }, 0.1)
-      .from('.heroe .nube-cielo', { x: function (i) { return i % 2 ? 90 : -90; }, autoAlpha: 0, duration: 1.3, ease: 'power3.out', stagger: 0.06 }, 0)
-      .from('#inicio .personaje', { yPercent: 75, duration: 0.9, ease: 'back.out(1.5)', stagger: 0.13 }, 0.25)
-      .from('.heroe__titulo > span, .bajar', { y: 18, autoAlpha: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0.5);
+      // 1 · el cielo: el sol sube y cada nube entra desde su propio lado
+      .from('.heroe .sol', { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 0)
+      .from('.heroe .sol__disco', { scale: 0.6, duration: 0.9, ease: 'back.out(1.7)' }, 0.05)
+      .from('.heroe .nube-cielo', { x: desdeSuLado, autoAlpha: 0, duration: 1.2, ease: 'power3.out', stagger: 0.07 }, 0.05)
+      // 2 · la casa aparece y se asienta (y el paisaje dibujado, si no hay imagen)
+      .from('.escena-real__img', { autoAlpha: 0, yPercent: 6, scale: 1.1, duration: 1.3, ease: 'power3.out' }, 0.15)
+      .from('.capa--nubes-lejos > svg, .capa--cerros > svg, .capa--colina > svg, .capa--barrio > svg', { autoAlpha: 0, yPercent: 8, duration: 1.1, ease: 'power3.out', stagger: 0.08 }, 0.15)
+      // 3 · el banco de nubes sube desde abajo trayendo el título
+      .from('.capa--nubes-frente', { yPercent: 40, duration: 1.2, ease: 'power3.out' }, 0.35)
+      // 4 · los perritos asoman por detrás de las nubes, uno y luego el otro
+      .from('#inicio .personaje', { yPercent: 60, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.14 }, 0.75)
+      // 5 · el título, renglón a renglón; el nombre salta palabra por palabra
+      .from('.heroe__pre', { y: 16, autoAlpha: 0, duration: 0.5, ease: 'power3.out' }, 0.75)
+      .from('.heroe__nombre > span', { y: 34, scale: 0.85, rotation: function (i) { return i ? 6 : -6; }, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.8)', stagger: 0.12 }, 0.85)
+      .from('.heroe__post', { scale: 0.7, autoAlpha: 0, duration: 0.55, ease: 'back.out(2)' }, 1.15)
+      .from('.heroe__texto .destello svg', { scale: 0.4, autoAlpha: 0, duration: 0.5, ease: 'back.out(2)', stagger: 0.08 }, 1.25)
+      .from('.bajar', { y: 12, autoAlpha: 0, duration: 0.5, ease: 'power3.out' }, 1.4);
   }
   function iniciarPuerta() {
     var puerta = id('puerta'), boton = id('abrir'), abierta = false;
@@ -2187,7 +2215,10 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
           .to('.puerta .banderines', { yPercent: -110, duration: 0.5, ease: 'power2.in' }, 0)
           .to('.puerta__hoja--izq, .puerta__nube--izq', { x: -window.innerWidth * 0.8, duration: 1.35, ease: 'power3.inOut' }, 0.1)
           .to('.puerta__hoja--der, .puerta__nube--der', { x: window.innerWidth * 0.8, duration: 1.35, ease: 'power3.inOut' }, 0.1)
-          .add(entradaHeroe(), 0.6);
+          // el cielo de la puerta se va mientras las hojas se separan: así el hero
+          // se ve aparecer por la abertura en lugar de surgir de golpe al final
+          .to('.puerta__fondo', { autoAlpha: 0, duration: 0.35, ease: 'power1.out' }, 0.15)
+          .add(entradaHeroe(), 0.25);
       } else {
         puerta.classList.add('puerta--abierta');
         setTimeout(fin, 420);
