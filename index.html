@@ -1859,27 +1859,65 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     var silenciado = false, iniciada = false, usandoSinte = false;
     var boton = id('sonido');
 
-    // Repetición en iPhone: Safari solo repite (loop) un audio si puede volver al segundo 0,
-    // y para eso el servidor tiene que responder por rangos (206). Cloudflare Pages entrega
-    // siempre el archivo entero (200), así que en iPhone la canción se quedaba muda al acabar.
-    // Por eso: la canción se descarga completa a memoria (blob:), que sí se puede rebobinar,
-    // y mientras no esté lista se repite a mano con el evento 'ended'.
-    var enMemoria = null;
+    // Repetición en iPhone. Tres cosas hacían que la canción se callara al acabar:
+    //  1. El archivo era un MP4 fragmentado (formato DASH, como lo entrega YouTube) y Safari
+    //     en iOS lo trata casi como una transmisión. Ahora es un M4A normal.
+    //  2. Cloudflare Pages no responde por rangos (206), así que Safari no puede volver al
+    //     segundo 0 del archivo del servidor. Por eso se descarga completo a memoria (blob:).
+    //  3. iOS puede pausar la canción en el instante en que termina. Para no llegar nunca a ese
+    //     final, dos décimas antes (en el silencio de cola) se vuelve al inicio a mano.
+    var enMemoria = null, vigia = 0;
     function reproducir() { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
-    function usarMemoria() { audio.src = enMemoria; audio.loop = true; }
+    function usarMemoria() { audio.src = enMemoria; }
+    function vigilarFinal() {
+      var d = audio.duration;
+      if (audio.paused || !d || !isFinite(d) || audio.currentTime < d - 0.2) return;
+      if (diag) diag('vuelta al inicio');
+      if (enMemoria && audio.src !== enMemoria) { usarMemoria(); reproducir(); }
+      else audio.currentTime = 0;
+    }
+
+    // Diagnóstico: abre la página con ?diag al final de la dirección para ver en pantalla
+    // qué hace la música (útil para probar en un iPhone, donde no hay consola).
+    var diag = null;
+    if (/[?&]diag\b/.test(location.search)) seguro('diagnóstico', function () {
+      var caja = document.createElement('pre'), lineas = [], t0 = Date.now();
+      caja.style.cssText = 'position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;margin:0;padding:8px;' +
+        'font:11px/1.35 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.8);color:#fff;' +
+        'border-radius:8px;white-space:pre-wrap;pointer-events:none';
+      document.body.appendChild(caja);
+      diag = function (txt) {
+        lineas.push(((Date.now() - t0) / 1000).toFixed(1) + 's  ' + txt);
+        if (lineas.length > 18) lineas.shift();
+        caja.textContent = lineas.join('\n');
+      };
+    });
 
     seguro('audio', function () {
       if (!CONFIG.musica) { archivoOk = false; return; }
       audio = new Audio();
-      audio.loop = false; // pasa a true cuando la canción está en memoria
+      audio.loop = true;
       audio.volume = 0.6;
       audio.preload = 'auto';
       audio.addEventListener('canplay', function () { archivoOk = true; });
-      audio.addEventListener('error', function () { archivoOk = false; if (iniciada) sinte(); });
-      audio.addEventListener('ended', function () {
-        if (enMemoria && audio.src !== enMemoria) usarMemoria();
-        else audio.load(); // sin copia en memoria: recargar vuelve al inicio aunque no haya rangos
+      audio.addEventListener('error', function () {
+        if (enMemoria && audio.src === enMemoria) { // falló la copia en memoria: volver al servidor
+          enMemoria = null; audio.src = CONFIG.musica; if (iniciada) reproducir(); return;
+        }
+        archivoOk = false; if (iniciada) sinte();
+      });
+      audio.addEventListener('ended', function () { // por si el navegador ignora loop
+        if (enMemoria && audio.src !== enMemoria) usarMemoria(); else audio.load();
         reproducir();
+      });
+      audio.addEventListener('timeupdate', vigilarFinal);
+      audio.addEventListener('playing', function () { clearInterval(vigia); vigia = setInterval(vigilarFinal, 100); });
+      audio.addEventListener('pause', function () { clearInterval(vigia); });
+      if (diag) ['play', 'playing', 'pause', 'ended', 'waiting', 'stalled', 'error', 'emptied'].forEach(function (ev) {
+        audio.addEventListener(ev, function () {
+          diag(ev + '  t=' + audio.currentTime.toFixed(1) + '/' + (audio.duration || 0).toFixed(1) +
+            '  ' + (audio.src.indexOf('blob:') === 0 ? 'memoria' : 'servidor') + '  loop=' + audio.loop);
+        });
       });
       audio.src = CONFIG.musica;
 
@@ -1888,10 +1926,11 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
           .then(function (b) {
             enMemoria = URL.createObjectURL(b);
+            if (diag) diag('canción en memoria (' + Math.round(b.size / 1024) + ' KB, ' + b.type + ')');
             // Si aún no ha empezado a sonar, cambiamos ya; si ya suena, se cambia al terminar.
             if (!iniciada) usarMemoria();
           })
-          .catch(function () { /* sigue con el archivo del servidor y la repetición manual */ });
+          .catch(function (e) { if (diag) diag('sin copia en memoria: ' + e.message); });
       }
     });
 
@@ -1942,7 +1981,16 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       });
       if (!audio || archivoOk === false) { sinte(); return; }
       var p = audio.play();
-      if (p && p.then) p.then(function () { archivoOk = true; }, function () { sinte(); });
+      if (p && p.then) p.then(function () { archivoOk = true; soltarContexto(); },
+                              function (e) { if (diag) diag('play rechazado: ' + e.name); sinte(); });
+    }
+    // Si la canción ya suena, el contexto de audio (solo sirve para la melodía de respaldo)
+    // sobra; en iOS tenerlo abierto junto a la canción puede hacer que el sistema la pause.
+    function soltarContexto() {
+      if (!ctx || usandoSinte) return;
+      try { ctx.close(); } catch (e) {}
+      ctx = null; master = null;
+      if (diag) diag('contexto de audio cerrado');
     }
     function silenciar(valor) {
       silenciado = valor;
