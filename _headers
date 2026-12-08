@@ -1,0 +1,6 @@
+# Cabeceras para Cloudflare Pages (GitHub Pages ignora este archivo).
+# La invitación es privada: que ningún buscador muestre la página ni las fotos de Vasco.
+/*
+  X-Robots-Tag: noindex, nofollow, noimageindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
