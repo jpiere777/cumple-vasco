@@ -1399,9 +1399,9 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     // Iconos: ropa, juguete, libro, panal, peluche, sobre, regalo. "enlace" es opcional.
     // producto: true = foto de producto con fondo blanco (se muestra entera, sin recortar).
     regalos: [
-      { nombre: 'Ropita',                  nota: 'Talla 18–24 meses',        icono: 'ropa',    imagen: '', enlace: '' },
+      { nombre: 'Ropita',                  nota: 'Talla 24 meses en adelante', icono: 'ropa',  imagen: '', enlace: '' },
       { nombre: 'Juguetes didácticos',     nota: 'Para 1 a 2 años',          icono: 'juguete', imagen: '', enlace: '' },
-      { nombre: 'Pañales Ninet XL',        nota: 'Paquete rojo · talla XL',  icono: 'panal',   imagen: 'assets/regalos/panales-ninet-xl.webp', producto: true, enlace: '' },
+      { nombre: 'Pañales Ninet',           nota: 'Paquete rojo · talla XL en adelante', icono: 'panal',   imagen: 'assets/regalos/panales-ninet-xl.webp', producto: true, enlace: '' },
       { nombre: 'Toallitas húmedas Ninet', nota: 'Clásicas',                 icono: 'regalo',  imagen: 'assets/regalos/toallitas-ninet.webp', producto: true, enlace: '' }
     ],
 
@@ -1798,17 +1798,12 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     var numero = String(CONFIG.whatsapp || '').replace(/\D/g, '');
     var apodo = CONFIG.apodo || CONFIG.nombre;
     function enlace(texto) { return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto); }
-    // Ej.: "Confirmo mi asistencia: Tía Carla. Vengo con 3 invitados y estaré allí para celebrar el cumple de Vasquito 🎉"
+    // Ej.: "Hola, soy Tía Ale y confirmo mi asistencia con 2 invitados para el cumpleaños de Vasquito 🥳"
+    // Con 1 dice "con 1 invitado"; con 0 se omite esa parte.
     function mensaje() {
       var quien = campo.value.trim().replace(/\s+/g, ' ');
-      var texto = 'Confirmo mi asistencia: ' + quien + '.';
-      if (acompanan > 0) {
-        texto += ' Vengo con ' + acompanan + (acompanan === 1 ? ' invitado' : ' invitados') +
-          ' y estaré allí para celebrar el cumple de ' + apodo + ' 🎉';
-      } else {
-        texto += ' ¡Estaré allí para celebrar el cumple de ' + apodo + '! 🎉';
-      }
-      return texto;
+      var con = acompanan > 0 ? ' con ' + acompanan + (acompanan === 1 ? ' invitado' : ' invitados') : '';
+      return 'Hola, soy ' + quien + ' y confirmo mi asistencia' + con + ' para el cumpleaños de ' + apodo + ' 🥳';
     }
     function actualizar() {
       si.href = enlace(mensaje());
