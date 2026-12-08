@@ -1859,15 +1859,40 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
     var silenciado = false, iniciada = false, usandoSinte = false;
     var boton = id('sonido');
 
+    // Repetición en iPhone: Safari solo repite (loop) un audio si puede volver al segundo 0,
+    // y para eso el servidor tiene que responder por rangos (206). Cloudflare Pages entrega
+    // siempre el archivo entero (200), así que en iPhone la canción se quedaba muda al acabar.
+    // Por eso: la canción se descarga completa a memoria (blob:), que sí se puede rebobinar,
+    // y mientras no esté lista se repite a mano con el evento 'ended'.
+    var enMemoria = null;
+    function reproducir() { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+    function usarMemoria() { audio.src = enMemoria; audio.loop = true; }
+
     seguro('audio', function () {
       if (!CONFIG.musica) { archivoOk = false; return; }
       audio = new Audio();
-      audio.loop = true;
+      audio.loop = false; // pasa a true cuando la canción está en memoria
       audio.volume = 0.6;
       audio.preload = 'auto';
       audio.addEventListener('canplay', function () { archivoOk = true; });
       audio.addEventListener('error', function () { archivoOk = false; if (iniciada) sinte(); });
+      audio.addEventListener('ended', function () {
+        if (enMemoria && audio.src !== enMemoria) usarMemoria();
+        else audio.load(); // sin copia en memoria: recargar vuelve al inicio aunque no haya rangos
+        reproducir();
+      });
       audio.src = CONFIG.musica;
+
+      if (window.fetch && window.URL && URL.createObjectURL) {
+        fetch(CONFIG.musica)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+          .then(function (b) {
+            enMemoria = URL.createObjectURL(b);
+            // Si aún no ha empezado a sonar, cambiamos ya; si ya suena, se cambia al terminar.
+            if (!iniciada) usarMemoria();
+          })
+          .catch(function () { /* sigue con el archivo del servidor y la repetición manual */ });
+      }
     });
 
     // Melodía propia de respaldo (no es la del programa): xilófono sencillo en do mayor.
