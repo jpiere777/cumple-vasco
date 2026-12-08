@@ -583,12 +583,12 @@ a.regalo__marco:active .regalo__foto svg{transform:scale(1.08) rotate(-4deg)}
 /* ---------- Recuerdos tipo scrapbook (polaroids, estampilla y stickers que mandó la familia) ---------- */
 .recuerdo{position:absolute;z-index:1;height:auto;rotate:var(--giro,0deg)}
 img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
-.recuerdo--flores{left:calc(50% - min(48vw,430px));bottom:5%;width:min(24vw,130px,15svh);z-index:3;--giro:-8deg}
+.recuerdo--estrella{left:calc(50% - min(48vw,430px));bottom:5%;width:min(24vw,130px,15svh);z-index:3;--giro:-8deg}
 .recuerdo--arcoiris{right:calc(50% - min(48vw,430px));bottom:5%;width:min(30vw,170px,18svh);z-index:3;--giro:4deg}
 /* pantallas bajas (celular con barras del navegador o de WhatsApp): las pegatinas de abajo
    más al borde, para que no se pisen con las hojas. Va después de las reglas de arriba. */
 @media (max-height:720px){
-  .recuerdo--flores,.recuerdo--arcoiris{bottom:1%}
+  .recuerdo--estrella,.recuerdo--arcoiris{bottom:1%}
 }
 .polaroid--3{--giro:7deg}
 .polaroid--4{--giro:-8deg}
@@ -1082,7 +1082,7 @@ img.recuerdo{filter:drop-shadow(0 10px 12px rgba(44,53,102,.24))}
       </div>
     </div></div>
 
-    <img class="recuerdo recuerdo--flores pegatina-viva" src="assets/stickers/flores.webp" alt="" width="307" height="319" decoding="async" onerror="this.hidden=true">
+    <img class="recuerdo recuerdo--estrella pegatina-viva" src="assets/stickers/estrella.webp" alt="" width="360" height="345" decoding="async" onerror="this.hidden=true">
     <img class="recuerdo recuerdo--arcoiris pegatina-viva" src="assets/stickers/arcoiris.webp" alt="" width="666" height="566" decoding="async" onerror="this.hidden=true">
 
     <p class="indicador" aria-hidden="true"><i></i>Desliza</p>
